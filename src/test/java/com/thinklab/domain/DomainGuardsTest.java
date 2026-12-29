@@ -6,11 +6,11 @@ import com.thinklab.application.usecase.command.ListHashesQuery;
 import com.thinklab.application.usecase.command.ReactivateHashCommand;
 import com.thinklab.application.usecase.command.RevokeHashCommand;
 import com.thinklab.application.usecase.command.SearchHashesQuery;
-import com.thinklab.domain.exception.BusinessException;
 import com.thinklab.domain.exception.InvalidHashStatusException;
 import com.thinklab.domain.model.HashToken;
 import com.thinklab.domain.valueobject.HashAlgorithm;
 import com.thinklab.domain.valueobject.HashStatus;
+import com.thinklab.kit.domain.BusinessException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 

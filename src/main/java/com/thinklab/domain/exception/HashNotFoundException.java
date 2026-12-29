@@ -1,6 +1,7 @@
 package com.thinklab.domain.exception;
 
 import com.thinklab.domain.model.HashToken;
+import com.thinklab.kit.domain.BusinessException;
 
 import java.util.Objects;
 import java.util.UUID;
