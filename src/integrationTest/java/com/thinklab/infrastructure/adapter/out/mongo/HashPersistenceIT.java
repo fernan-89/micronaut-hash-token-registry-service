@@ -1,5 +1,6 @@
 package com.thinklab.infrastructure.adapter.out.mongo;
 
+import com.thinklab.kit.test.Containers;
 import com.mongodb.reactivestreams.client.MongoClient;
 import com.thinklab.application.port.out.HashAuditRepositoryPort;
 import com.thinklab.application.port.out.HashTokenRepositoryPort;
@@ -44,7 +45,7 @@ class HashPersistenceIT implements TestPropertyProvider {
 
     @Override
     public Map<String, String> getProperties() {
-        return Map.of("mongodb.uri", MongoContainer.uri(DATABASE));
+        return Map.of("mongodb.uri", Containers.mongoUri(DATABASE));
     }
 
     @Inject
