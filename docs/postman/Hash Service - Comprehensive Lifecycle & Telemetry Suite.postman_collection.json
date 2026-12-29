@@ -27,7 +27,7 @@
                   "pm.test(\"External Endpoints Component is UP\", () => {",
                   "    pm.expect(jsonData.details['external-endpoints']).to.not.be.undefined;",
                   "    pm.expect(jsonData.details['external-endpoints'].status).to.eql('UP');",
-                  "    pm.expect(jsonData.details['external-endpoints'].details.resolvedIpAddress).to.not.be.undefined;",
+                  "    pm.expect(jsonData.details['external-endpoints'].details).to.not.have.property('resolvedIpAddress');",
                   "});"
                 ],
                 "type": "text/javascript"
