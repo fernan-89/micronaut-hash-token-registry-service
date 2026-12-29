@@ -6,14 +6,14 @@
 
 ## Overview
 
-The Thinklab Hash Service is a reactive microservice for the authoritative management of the complete lifecycle of cryptographic hash tokens. Developed using Java 21 and the Micronaut Framework, this service utilizes strict Hexagonal Architecture (Ports and Adapters) combined with a fully Reactive Stack to ensure high throughput, zero-blocking I/O, and absolute structural maintainability for enterprise-scale identity and security ecosystems.
+The Thinklab Hash Service is a reactive microservice for the authoritative management of the complete lifecycle of cryptographic hash tokens. Developed using Java 25 and the Micronaut Framework, this service utilizes strict Hexagonal Architecture (Ports and Adapters) combined with a fully Reactive Stack to ensure high throughput, zero-blocking I/O, and absolute structural maintainability for enterprise-scale identity and security ecosystems.
 
 Designed under strict Site Reliability Engineering (SRE) and Zero-Trust principles, the service features deterministic containerization, Ahead-of-Time (AOT) bytecode optimizations, and resilient telemetry pipelines capable of surviving transient infrastructure failures.
 
 ## Technology Stack
 
-* **Runtime:** Java 21 LTS (Project Loom / Virtual Threads enabled)
-* **Framework:** Micronaut 4.4.2 (AOT Optimized, reflection-free DI and Serde)
+* **Runtime:** Java 25 LTS (Project Loom / Virtual Threads enabled)
+* **Framework:** Micronaut 5 (AOT Optimized, reflection-free DI and Serde)
 * **Reactive Engine:** Project Reactor (Mono / Flux)
 * **Persistence:** Reactive MongoDB utilizing BSON Binary UUID Subtype 4 for optimized indexing
 * **Observability:** OpenTelemetry (W3C Standard), SLF4J, Logback (Async), SRE Forensics, and Project Reactor Hooks
@@ -69,7 +69,7 @@ End-to-end traceability across non-blocking asynchronous thread boundaries is gu
 The deployment artifact and infrastructure manifests are hardened against supply chain attacks and runtime vulnerabilities.
 
 * **Eradication of Legacy Plugins:** The build relies exclusively on Micronaut native AOT (Ahead-of-Time) plugins, ensuring deterministic dependency resolution, compile-time service-loading, and zero legacy classpath conflicts.
-* **Distroless & Non-Root Execution:** The production image (`gcr.io/distroless/java21-debian12:nonroot`) executes strictly as UID 65532. It contains no shell (`/bin/sh`) or OS package managers, mathematically neutralizing reverse-shell and container escape injections.
+* **Distroless & Non-Root Execution:** The production image (`gcr.io/distroless/java25-debian13:nonroot`) executes strictly as UID 65532. It contains no shell (`/bin/sh`) or OS package managers, mathematically neutralizing reverse-shell and container escape injections.
 * **Immutable Filesystems:** Kubernetes deployments enforce `readOnlyRootFilesystem: true` and drop `ALL` Linux capabilities, establishing absolute immutability during runtime.
 
 ### 6. Execution Context Forensics & SRE Telemetry (ADR-012)
@@ -86,7 +86,7 @@ Advanced runtime observability guarantees zero blind spots throughout the entire
 
 ### Local Build and Execution
 
-Ensure the local environment is aligned with the required Java 21 toolchain before execution.
+Ensure the local environment is aligned with the required Java 25 toolchain before execution.
 
 ```bash
 # Clean, resolve dependencies via BOM, run AOT optimizations, and assemble Fat JAR
