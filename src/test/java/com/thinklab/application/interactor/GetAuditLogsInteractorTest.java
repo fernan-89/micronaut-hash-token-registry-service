@@ -1,7 +1,10 @@
 package com.thinklab.application.interactor;
 
 import com.thinklab.application.port.out.HashAuditRepositoryPort;
+import com.thinklab.application.port.out.HashTokenRepositoryPort;
+import com.thinklab.domain.exception.HashNotFoundException;
 import com.thinklab.domain.model.HashAudit;
+import com.thinklab.domain.model.HashToken;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -11,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
 import java.util.UUID;
@@ -39,6 +43,9 @@ class GetAuditLogsInteractorTest {
 
     @Mock
     private HashAuditRepositoryPort auditRepository;
+
+    @Mock
+    private HashTokenRepositoryPort hashTokenRepository;
 
     @InjectMocks
     private GetAuditLogsInteractor interactor;
@@ -85,12 +92,26 @@ class GetAuditLogsInteractorTest {
     void shouldCompleteSuccessfullyWhenNoLogsFound() {
         // Given: No logs recorded for this entity
         when(auditRepository.findByEntityId(entityId)).thenReturn(Flux.empty());
+        when(hashTokenRepository.findById(entityId)).thenReturn(Mono.just(mock(HashToken.class)));
 
         // When & Then: Pipeline must complete without emitting any items
         StepVerifier.create(interactor.execute(entityId))
                 .verifyComplete();
 
         verify(auditRepository, times(1)).findByEntityId(entityId);
+    }
+
+    /**
+     * A hash that does not exist has no trail, which is not the same as an empty one.
+     */
+    @Test
+    @DisplayName("Should fail with HashNotFoundException when there is no such hash")
+    void shouldFailWhenTheHashDoesNotExist() {
+        when(auditRepository.findByEntityId(entityId)).thenReturn(Flux.empty());
+        when(hashTokenRepository.findById(entityId)).thenReturn(Mono.empty());
+
+        StepVerifier.create(interactor.execute(entityId))
+                .verifyError(HashNotFoundException.class);
     }
 
     /**
